@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Exercises</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i>
+                    Smart Problem Solving
+                </div>
+                <h1>Programming Exercises</h1>
+                <p>Explore two polished tools for triangle logic and palindrome checks in one elegant workspace.</p>
+                <div class="hero-pills">
+                    <span><i class="fa-solid fa-gears"></i> Fast checks</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> Clear results</span>
+                    <span><i class="fa-solid fa-mobile-screen"></i> Responsive</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="container main-grid py-5">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <article class="feature-card triangle-card">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Right-Angled Triangle Checker</h3>
+                            <p>Enter two angles and instantly discover the third one while checking whether the triangle is right-angled.</p>
+
+                            <div class="input-group">
+                                <label for="angle1">First angle</label>
+                                <input type="number" id="angle1" class="form-control" placeholder="Enter angle">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="angle2">Second angle</label>
+                                <input type="number" id="angle2" class="form-control" placeholder="Enter angle">
+                            </div>
+
+                            <button class="btn btn-primary w-100" onclick="checkTriangle()">Check Triangle</button>
+
+                            <div id="triangleResult" class="result-box"></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-6">
+                    <article class="feature-card palindrome-card">
+                        <div class="card-icon success-icon">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Palindrome Number Checker</h3>
+                            <p>Test any number and learn whether it reads the same forward and backward.</p>
+
+                            <div class="input-group">
+                                <label for="number">Enter a number</label>
+                                <input type="text" id="number" class="form-control" placeholder="e.g. 121">
+                            </div>
+
+                            <button class="btn btn-success w-100" onclick="checkPalindrome()">Check Number</button>
+
+                            <div id="palindromeResult" class="result-box"></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function checkTriangle() {
+            let angle1Input = document.getElementById("angle1").value;
+            let angle2Input = document.getElementById("angle2").value;
+            let result = document.getElementById("triangleResult");
+
+            if (angle1Input === "" || angle2Input === "") {
+                result.innerHTML = '<i class="fa-solid fa-circle-info me-2"></i>Please enter both angles.';
+                result.className = "result-box info";
+                return;
+            }
+
+            let angle1 = Number(angle1Input);
+            let angle2 = Number(angle2Input);
+            let angle3 = 180 - (angle1 + angle2);
+
+            if (angle1 <= 0 || angle2 <= 0) {
+                result.innerHTML = '<i class="fa-solid fa-circle-info me-2"></i>Angles must be greater than zero.';
+                result.className = "result-box info";
+            } else if (angle3 <= 0) {
+                result.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-2"></i>Invalid triangle. The sum of the angles exceeds 180°.';
+                result.className = "result-box warning";
+            } else if (angle1 === 90 || angle2 === 90 || angle3 === 90) {
+                result.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i>Right-angled triangle.<br>Third angle = <strong>' + angle3 + '°</strong>';
+                result.className = "result-box success";
+            } else {
+                result.innerHTML = '<i class="fa-solid fa-circle-xmark me-2"></i>Not a right-angled triangle.<br>Third angle = <strong>' + angle3 + '°</strong>';
+                result.className = "result-box danger";
+            }
+        }
+
+        function checkPalindrome() {
+            let number = document.getElementById("number").value;
+            let result = document.getElementById("palindromeResult");
+
+            if (number === "") {
+                result.innerHTML = '<i class="fa-solid fa-circle-info me-2"></i>Please enter a number.';
+                result.className = "result-box info";
+                return;
+            }
+
+            let reverse = number.split("").reverse().join("");
+
+            if (number === reverse) {
+                result.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i><strong>' + number + '</strong> is a palindrome number.';
+                result.className = "result-box success";
+            } else {
+                result.innerHTML = '<i class="fa-solid fa-circle-xmark me-2"></i><strong>' + number + '</strong> is not a palindrome number.';
+                result.className = "result-box danger";
+            }
+        }
+    </script>
+</body>
+</html>
